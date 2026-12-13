@@ -134,7 +134,7 @@ function toast(msg,action){const el=$('toast');el.innerHTML='';const t=document.
 function warning(msg,err=false){$('globalAlert').textContent=msg;$('globalAlert').className='banner'+(err?' error':'');if(!msg)$('globalAlert').classList.add('hidden')}
 // URL /exec de la implementació d'Apps Script (el servidor).
 // VERSIÓ DE PROVES: posa aquí l'URL /exec de l'Apps Script de proves (substitueix ENGANXA_AQUI).
-const API_URL='ENGANXA_AQUI';
+const API_URL='https://script.google.com/macros/s/AKfycbx8LHYnz_6rH7Yyk2Da-2iADPRKY0YFsXzWAwspaRoAdXFo1myrwYtlCpseXCfl1u97/exec';
 async function call(method,...args){
 if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL))throw new Error('Falta configurar l\'adreça del servidor (API_URL).');
 let res;try{res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:method,args}),redirect:'follow',credentials:'omit',cache:'no-store'})}catch(e){throw new Error('No hi ha connexió amb el servidor. Torna-ho a provar.')}
